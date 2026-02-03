@@ -20,7 +20,10 @@ const translate = (lang, key) => {
             empty: "Boş not.", quickStartTitle: "Hızlı Başlangıç",
             quickStartText: "Ekrana çift tıkla favorile. Basılı tut duraklat. İki parmakla yazı boyutu ayarla. Biyonik okuma ve seslendirme aktiftir. Sağ üstteki ses butonu ile okumayı açabilirsiniz.",
             restored: "Yüklendi!", error: "Hata", importFile: "Dosya Al", importing: "Aktarılıyor...",
-            fileError: "Dosya hatası", sentences: "Cümle"
+            fileError: "Dosya hatası", sentences: "Cümle",
+            blue: "Mavi", green: "Yeşil", purple: "Mor", orange: "Turuncu", red: "Kırmızı", pink: "Pembe",
+            cyan: "Turkuaz", teal: "Camgöbeği", indigo: "Çivit Mavisi", yellow: "Sarı", lime: "Limon Yeşili", monochrome: "Siyah Beyaz",
+            maximize: "Tam Ekran", minimize: "Küçült", close: "Kapat"
         },
         en: {
             app: "Smart Reading", my: "My Notes", fav: "Favorites", rev: "Review", no: "No notes.",
@@ -32,7 +35,10 @@ const translate = (lang, key) => {
             quickStartTitle: "Quick Start",
             quickStartText: "Double tap to favorite. Long press to pause. Pinch for font size. Bionic reading and TTS enabled. Toggle sound with the top right button.",
             restored: "Restored!", error: "Error", importFile: "Import File", importing: "Importing...",
-            fileError: "File error", sentences: "Sentences"
+            fileError: "File error", sentences: "Sentences",
+            blue: "Blue", green: "Green", purple: "Purple", orange: "Orange", red: "Red", pink: "Pink",
+            cyan: "Cyan", teal: "Teal", indigo: "Indigo", yellow: "Yellow", lime: "Lime", monochrome: "Monochrome",
+            maximize: "Maximize", minimize: "Minimize", close: "Close"
         }
     };
     return dictionary[lang][key] || "";
@@ -842,10 +848,20 @@ const App = () => {
                                 {pomodoroState === 'break' ? <EyeOff size={20} /> : <Eye size={20} />}
                                 {formatTime(timer)}
                             </button>
-                            <button onClick={() => { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }} className="p-2 opacity-70 hover:opacity-100">
+                            <button
+                                onClick={() => { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }}
+                                className="p-2 opacity-70 hover:opacity-100"
+                                aria-label={translate(settings.language, isFullscreen ? 'minimize' : 'maximize')}
+                            >
                                 {isFullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
                             </button>
-                            <button onClick={() => setIsSettingsOpen(true)} className="p-2 opacity-70 hover:opacity-100"><Settings size={20} /></button>
+                            <button
+                                onClick={() => setIsSettingsOpen(true)}
+                                className="p-2 opacity-70 hover:opacity-100"
+                                aria-label={translate(settings.language, 'settings')}
+                            >
+                                <Settings size={20} />
+                            </button>
                         </div>
                     </header>
 
@@ -967,6 +983,7 @@ const App = () => {
                                                 onClick={() => updateSettings({ ...settings, themeColor: color })} 
                                                 className={`w-8 h-8 rounded-full border-2 ${settings.themeColor === color ? 'border-white scale-110 shadow-lg' : 'border-transparent opacity-50'}`} 
                                                 style={{ backgroundColor: `hsl(${THEME_HUES[color]}, 80%, 50%)` }} 
+                                                aria-label={translate(settings.language, color)}
                                             />
                                         ))}
                                     </div>
