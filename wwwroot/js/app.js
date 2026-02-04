@@ -853,11 +853,27 @@ const App = () => {
                     <div className="flex-none p-5 pb-0 bg-[var(--bg)] z-40">
                         <h2 className="text-2xl font-bold mb-4 px-1">{translate(settings.language, 'my')}</h2>
                         <div className="grid grid-cols-2 gap-4 mb-4">
-                            <div onClick={() => startSession('fav')} className="relative p-4 rounded-2xl cursor-pointer group hover:scale-[1.02] transition-transform shadow-sm border border-gray-500/10" style={{ backgroundColor: 'var(--card-bg)' }}>
+                            <div
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`${translate(settings.language, 'fav')} (${getFavCount()})`}
+                                onClick={() => startSession('fav')}
+                                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startSession('fav'); } }}
+                                className="relative p-4 rounded-2xl cursor-pointer group hover:scale-[1.02] transition-transform shadow-sm border border-gray-500/10 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                                style={{ backgroundColor: 'var(--card-bg)' }}
+                            >
                                 <div className="flex justify-between items-start mb-2"><Heart size={24} className="text-red-500 fill-red-500" /><span className="text-2xl font-bold opacity-80">{getFavCount()}</span></div>
                                 <div className="font-medium opacity-70">{translate(settings.language, 'fav')}</div>
                             </div>
-                            <div onClick={() => startSession('rev')} className="relative p-4 rounded-2xl cursor-pointer group hover:scale-[1.02] transition-transform shadow-sm border border-gray-500/10" style={{ backgroundColor: 'var(--card-bg)' }}>
+                            <div
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`${translate(settings.language, 'rev')} (${getReviewCount()})`}
+                                onClick={() => startSession('rev')}
+                                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startSession('rev'); } }}
+                                className="relative p-4 rounded-2xl cursor-pointer group hover:scale-[1.02] transition-transform shadow-sm border border-gray-500/10 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                                style={{ backgroundColor: 'var(--card-bg)' }}
+                            >
                                 <div className="flex justify-between items-start mb-2"><RefreshCcw size={24} className="text-[var(--accent)]" /><span className="text-2xl font-bold opacity-80">{getReviewCount()}</span></div>
                                 <div className="font-medium opacity-70">{translate(settings.language, 'rev')}</div>
                             </div>
@@ -876,13 +892,17 @@ const App = () => {
                             <div className="space-y-4">
                                 {notes.map((note, i) => (
                                     <div 
+                                        role="button"
+                                        tabIndex={0}
+                                        aria-label={note.title}
                                         key={note.id} 
                                         draggable 
                                         onDragStart={e => handleDragStart(e, i)} 
                                         onDragEnter={() => handleDragEnter(i)} 
                                         onDragEnd={handleDragEnd} 
                                         onClick={() => { setActiveNote(note); setCurrentView('reader'); }} 
-                                        className={`relative p-5 rounded-2xl shadow-sm border border-gray-500/5 transition-all cursor-pointer select-none overflow-hidden ${draggedIndex === i ? 'opacity-50 scale-95 ring-2 ring-[var(--accent)]' : 'opacity-100 hover:scale-[1.01]'}`} 
+                                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveNote(note); setCurrentView('reader'); } }}
+                                        className={`relative p-5 rounded-2xl shadow-sm border border-gray-500/5 transition-all cursor-pointer select-none overflow-hidden focus:outline-none focus:ring-2 focus:ring-[var(--accent)] ${draggedIndex === i ? 'opacity-50 scale-95 ring-2 ring-[var(--accent)]' : 'opacity-100 hover:scale-[1.01]'}`}
                                         style={{ backgroundColor: 'var(--card-bg)' }}
                                     >
                                         <div className="absolute bottom-0 left-0 h-1 bg-[var(--accent)] transition-all duration-500" style={{ width: `${note.progress}%` }} />
